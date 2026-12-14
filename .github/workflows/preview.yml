@@ -1,0 +1,63 @@
+name: Preview cask
+
+on:
+  pull_request:
+    branches: [main]
+    paths: [Casks/talk-dirty-to-me-preview.rb, .github/workflows/preview.yml]
+  push:
+    branches: [main]
+    paths: [Casks/talk-dirty-to-me-preview.rb, .github/workflows/preview.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install the Apple Development preview
+    runs-on: xcode-27
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the proposed cask and verify the installed app
+        shell: bash
+        run: |
+          set -euo pipefail
+          tap=gamussa/talk-dirty-to-me
+          cask="$tap/talk-dirty-to-me-preview"
+          dir="$RUNNER_TEMP/Applications"
+          mkdir -p "$dir"
+          brew tap "$tap" "$GITHUB_WORKSPACE"
+          brew install --cask --require-sha --appdir="$dir" "$cask"
+          app="$dir/Talk Dirty to Me.app"
+          codesign --verify --strict --deep "$app"
+          codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.CN] = "Apple Development:"*' "$app"
+          xcrun lipo -verify_arch arm64 "$app/Contents/MacOS/Talk Dirty to Me"
+          [[ $(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist") == com.gamov.TalkDirtyToMe ]]
+          version=$(brew info --cask --json=v2 "$cask" | jq -er '.casks[0].version')
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]]
+          [[ $(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist") == "${version%-preview.*}" ]]
+          image="TalkDirtyToMe-$version-arm64.dmg"
+          mkdir verified
+          cache=$(brew --cache --cask "$cask")
+          cp "$cache" "verified/$image"
+          cd verified
+          curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
+            "https://github.com/gAmUssA/talk-dirty-to-me/releases/download/v$version/$image.sha256" -o "$image.sha256"
+          shasum -a 256 "$image" | cmp - "$image.sha256"
+          hdiutil verify -quiet "$image"
+          codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.CN] = "Apple Development:"*' "$image"
+      - name: Save the verified preview and checksum
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TalkDirtyToMe-development-preview
+          path: verified/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
