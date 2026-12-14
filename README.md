@@ -2,9 +2,19 @@
 
 This tap installs [Talk Dirty to Me](https://github.com/gAmUssA/talk-dirty-to-me), a local English and Russian dictation app for Apple silicon Macs running macOS 15 or later.
 
-## Install
+## Development preview
 
-The cask becomes available after the first [signed release](https://github.com/gAmUssA/talk-dirty-to-me/releases). If the release list is empty, use the [source build instructions](https://github.com/gAmUssA/talk-dirty-to-me#build-from-source).
+The test cask uses an Apple Development signature. It has no notarization ticket. macOS may block launch even when installation succeeds. Use a development Mac, or wait for the stable release. Quit any running copy before installing.
+
+```sh
+brew install --cask gamussa/talk-dirty-to-me/talk-dirty-to-me-preview
+```
+
+Remove this preview with `brew uninstall --cask talk-dirty-to-me-preview` before installing the stable app. Both use the same name in Applications.
+
+## Stable release
+
+The stable cask becomes available after the first [notarized release](https://github.com/gAmUssA/talk-dirty-to-me/releases). For a local build, use the [source instructions](https://github.com/gAmUssA/talk-dirty-to-me#build-from-source).
 
 ```sh
 brew install --cask gamussa/talk-dirty-to-me/talk-dirty-to-me
