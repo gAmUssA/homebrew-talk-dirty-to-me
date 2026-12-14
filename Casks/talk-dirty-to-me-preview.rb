@@ -1,6 +1,6 @@
 cask "talk-dirty-to-me-preview" do
-  version "0.1.0-preview.2"
-  sha256 "95472b7a13c99416a45a700a5d7e2ac418614bdf63058d8fc4ca27a91b053e55"
+  version "0.1.0-preview.3"
+  sha256 "8663bf6ade59601ddcae2a758f8a2123447bc9773417d4841805621157ae412a"
 
   url "https://github.com/gAmUssA/talk-dirty-to-me/releases/download/v#{version}/TalkDirtyToMe-#{version}-arm64.dmg"
   name "Talk Dirty to Me Preview"
