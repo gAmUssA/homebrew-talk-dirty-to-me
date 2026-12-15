@@ -16,11 +16,13 @@ To upgrade an existing preview, quit Talk Dirty to Me and run
 brew update && brew upgrade --cask talk-dirty-to-me-preview
 ```
 
-Reopen the app. [Preview 5](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.5) shows where text will go. Try **Set up English + Russian with GigaAM** in the setup guide or keep your current model. Save names in **Vocabulary** and switch speech settings from **Profiles**.
+Reopen the app and choose **Settings → Storage**. [Preview 6](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.6) clears the stray outline on **Overview**. With Keyboard Navigation on, press **Tab** to move focus and **Space** to open a page.
+
+Try **Set up English + Russian with GigaAM** in the setup guide or keep your current model. Save names in **Vocabulary** and switch speech settings from **Profiles**.
 
 Use **Copy Text** for an undelivered phrase. For a recent phrase, turn on **Privacy → Copy Last Dictation** before recording. It’s off by default and keeps one confirmed or copied phrase in memory for ten minutes.
 
-**Going back to an older preview.** Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last. If an older app offers to reset your settings, quit it and reopen Preview 5 to keep your data. The release notes above explain how to return to the earlier format.
+**Going back to an older preview.** Preview 5 reads the same settings as Preview 6. Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last. If an older app offers to reset your settings, quit it and reopen Preview 6 to keep your data. See [how to return to the earlier format](https://github.com/gAmUssA/talk-dirty-to-me#get-a-phrase-back).
 
 For Rex and other terminals, enable **Privacy → Allow temporary paste**. Keep the same pane focused in Rex, Terminal, iTerm2 or Ghostty. Review the pasted line before pressing Return. To dictate a search, open Spotlight and press **⌥ Space**.
 
