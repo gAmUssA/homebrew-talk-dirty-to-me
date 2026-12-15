@@ -16,7 +16,7 @@ To upgrade an existing preview, quit Talk Dirty to Me and run
 brew update && brew upgrade --cask talk-dirty-to-me-preview
 ```
 
-To try the [Spotlight and terminal fixes](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.3), reopen the app. Open Spotlight and press **⌥ Space** to dictate a search. In Terminal, iTerm2 and Ghostty, enable **Privacy → Allow temporary paste**. Review the pasted line before pressing Return.
+Reopen the app. For [Rex and other terminals](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.4), enable **Privacy → Allow temporary paste**. Keep the same pane focused in Rex, Terminal, iTerm2 or Ghostty. Review the pasted line before pressing Return. To dictate a search, open Spotlight and press **⌥ Space**.
 
 Remove this preview with `brew uninstall --cask talk-dirty-to-me-preview` before installing the stable app. Both use the same name in Applications.
 
