@@ -1,6 +1,6 @@
 cask "talk-dirty-to-me-preview" do
-  version "0.1.0-preview.6"
-  sha256 "8f1e877cd581cd8f9bb0ef56e94152b7c571e1924baf0157bcb42c128a6252ee"
+  version "0.1.0-preview.7"
+  sha256 "1a028447c152358e98cf4f2880dacb21f73e7ad6e587872c9b05aaed3903d27e"
 
   url "https://github.com/gAmUssA/talk-dirty-to-me/releases/download/v#{version}/TalkDirtyToMe-#{version}-arm64.dmg"
   name "Talk Dirty to Me Preview"
@@ -18,6 +18,6 @@ cask "talk-dirty-to-me-preview" do
     macOS may block launch. Use the source build or wait for the stable release.
 
     Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last.
-    If an older build asks to reset settings, quit it and reopen Preview 6 to keep your data.
+    If an older build asks to reset settings, quit it and reopen Preview 7 to keep your data.
   EOS
 end
