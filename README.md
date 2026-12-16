@@ -16,13 +16,15 @@ To upgrade an existing preview, quit Talk Dirty to Me and run
 brew update && brew upgrade --cask talk-dirty-to-me-preview
 ```
 
-Reopen the app. [Preview 7](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.7) keeps the panel closed when a terminal redraws the line after a paste. If the cursor movement is unclear, **Copy Text** stays in the waveform menu. Check the pane before pasting again.
+Reopen the app. In [Preview 8](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.8), put the cursor in a document and choose **Check Editor** from the waveform menu. Look for the destination app and delivery method. If a paste is uncertain, check the original field or terminal pane before using **Copy Text**.
 
 Try **Set up English + Russian with GigaAM** in the setup guide or keep your current model. Save names in **Vocabulary** and switch speech settings from **Profiles**.
 
 Use **Copy Text** for an undelivered phrase. For a recent phrase, turn on **Privacy → Copy Last Dictation** before recording. It’s off by default and keeps one confirmed or copied phrase in memory for ten minutes.
 
-**Going back to an older preview.** Previews 5 and 6 read the same settings as Preview 7. Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last. If an older app offers to reset your settings, quit it and reopen Preview 7 to keep your data. See [how to return to the earlier format](https://github.com/gAmUssA/talk-dirty-to-me#get-a-phrase-back).
+For more than one phrase, open **Settings → History**. This separate option starts off. Choose one hour, one day or seven days to keep up to 100 encrypted phrases on this Mac. Open **History…** from the waveform menu and press **⌘ F** to find a phrase. Copy it, delete it or pause saving.
+
+**Going back to an older preview.** Turn off History before downgrading if you want to erase saved phrases. Earlier previews ignore the archive and cannot expire it. Previews 5–8 share settings. Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last. If an older app offers to reset your settings, quit it and reopen Preview 8 to keep your data. See [how to return to the earlier format](https://github.com/gAmUssA/talk-dirty-to-me#get-a-phrase-back).
 
 For Rex and other terminals, enable **Privacy → Allow temporary paste**. Keep the same pane focused in Rex, Terminal, iTerm2 or Ghostty. Review the pasted line before pressing Return. To dictate a search, open Spotlight and press **⌥ Space**.
 
@@ -45,7 +47,7 @@ brew upgrade --cask gamussa/talk-dirty-to-me/talk-dirty-to-me
 brew uninstall --cask talk-dirty-to-me
 ```
 
-Uninstalling the app leaves your chosen model folder intact. Manage downloads in **Storage** before removing the app.
+Uninstalling the app leaves your chosen model folder and optional History archive intact. Manage downloads in **Storage** and turn off **History** to erase saved phrases before removing the app.
 
 ## Release integrity
 
