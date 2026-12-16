@@ -15,7 +15,7 @@ cask "talk-dirty-to-me-preview" do
 
   caveats <<~EOS
     Apple Development test build. This preview is not notarized.
-    macOS may block launch. Use the source build or wait for the stable release.
+    macOS may block launch. For a notarized build, switch to the stable cask.
 
     Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last.
     If an older build asks to reset settings, quit it and reopen Preview 8 to keep your data.

@@ -1,54 +1,54 @@
 # Talk Dirty to Me for Homebrew
 
-This tap installs [Talk Dirty to Me](https://github.com/gAmUssA/talk-dirty-to-me), a local English and Russian dictation app for Apple silicon Macs running macOS 15 or later.
+[Talk Dirty to Me](https://gamov.io/talk-dirty-to-me/) transcribes English and Russian on your Mac, even in the same sentence. It requires Apple silicon and macOS 15 or later.
 
-## Development preview
+## Install the stable app
 
-The test cask uses an Apple Development signature. It has no notarization ticket. macOS may block launch even when installation succeeds. Use a development Mac, or wait for the stable release. Quit any running copy before installing.
-
-```sh
-brew install --cask gamussa/talk-dirty-to-me/talk-dirty-to-me-preview
-```
-
-To upgrade an existing preview, quit Talk Dirty to Me and run
-
-```sh
-brew update && brew upgrade --cask talk-dirty-to-me-preview
-```
-
-Reopen the app. In [Preview 8](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.8), put the cursor in a document and choose **Check Editor** from the waveform menu. Look for the destination app and delivery method. If a paste is uncertain, check the original field or terminal pane before using **Copy Text**.
-
-Try **Set up English + Russian with GigaAM** in the setup guide or keep your current model. Save names in **Vocabulary** and switch speech settings from **Profiles**.
-
-Use **Copy Text** for an undelivered phrase. For a recent phrase, turn on **Privacy → Copy Last Dictation** before recording. It’s off by default and keeps one confirmed or copied phrase in memory for ten minutes.
-
-For more than one phrase, open **Settings → History**. This separate option starts off. Choose one hour, one day or seven days to keep up to 100 encrypted phrases on this Mac. Open **History…** from the waveform menu and press **⌘ F** to find a phrase. Copy it, delete it or pause saving.
-
-**Going back to an older preview.** Turn off History before downgrading if you want to erase saved phrases. Earlier previews ignore the archive and cannot expire it. Previews 5–8 share settings. Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last. If an older app offers to reset your settings, quit it and reopen Preview 8 to keep your data. See [how to return to the earlier format](https://github.com/gAmUssA/talk-dirty-to-me#get-a-phrase-back).
-
-For Rex and other terminals, enable **Privacy → Allow temporary paste**. Keep the same pane focused in Rex, Terminal, iTerm2 or Ghostty. Review the pasted line before pressing Return. To dictate a search, open Spotlight and press **⌥ Space**.
-
-Remove this preview with `brew uninstall --cask talk-dirty-to-me-preview` before installing the stable app. Both use the same name in Applications.
-
-## Stable release
-
-The stable cask becomes available after the first [notarized release](https://github.com/gAmUssA/talk-dirty-to-me/releases). For a local build, use the [source instructions](https://github.com/gAmUssA/talk-dirty-to-me#build-from-source).
+**Switching from the preview?** Quit the app and run `brew update`, then `brew uninstall --cask talk-dirty-to-me-preview`. Both casks install `Talk Dirty to Me.app` in Applications.
 
 ```sh
 brew install --cask gamussa/talk-dirty-to-me/talk-dirty-to-me
 ```
 
-Open **Talk Dirty to Me** in Applications. Choose a speech model and grant microphone access in the guide. Accessibility is optional for typing into other apps. Speech models download separately.
+Homebrew installs the [notarized disk image from GitHub](https://github.com/gAmUssA/talk-dirty-to-me/releases/latest). Open **Talk Dirty to Me** in Applications. The stable app uses the same model folder and imports valid dictation preferences from the preview once. Check Microphone and Accessibility access again on first launch.
+
+## Try one sentence
+
+1. Choose **Set up English + Russian with GigaAM** in the setup guide. Download the model or select one you already have.
+2. Grant Microphone access to record. For direct insertion, allow Accessibility access.
+3. Place the cursor in a blank document and choose **Check Editor** from the waveform menu. Check the destination app and delivery method.
+4. Press **⌥ Space**, say “Проверь pull request завтра” and press **⌥ Space** again.
+
+For Safari web forms and terminal panes, enable **Privacy → Allow temporary paste**. Stay in the same pane in Rex, Terminal, iTerm2 or Ghostty. Review the line before pressing Return. To dictate a search, open Spotlight and press **⌥ Space**.
+
+Password fields block recording. If another app keeps Secure Input on, dictation still works in verified editors. Never dictate a password into a terminal.
+
+Save names in **Vocabulary** and switch speech settings from **Profiles**. If a paste is uncertain, check the original field before using **Copy Text**. Enable **Privacy → Copy Last Dictation** to keep one phrase in memory for ten minutes.
+
+For more than one phrase, open **Settings → History**. Choose one hour, one day or seven days to keep up to 100 encrypted phrases on this Mac. Press **⌘ F** in **History…** to find a phrase. Both recovery options start off.
 
 ## Update or remove
 
+Quit the app before updating.
+
 ```sh
-brew upgrade --cask gamussa/talk-dirty-to-me/talk-dirty-to-me
-brew uninstall --cask talk-dirty-to-me
+brew update && brew upgrade --cask talk-dirty-to-me
 ```
 
-Uninstalling the app leaves your chosen model folder and optional History archive intact. Manage downloads in **Storage** and turn off **History** to erase saved phrases before removing the app.
+To uninstall, run `brew uninstall --cask talk-dirty-to-me`. This leaves your chosen model folder and optional History archive intact. To remove those too, manage downloads in **Storage** and turn off **History** before uninstalling.
+
+## Development preview
+
+[Preview 8](https://github.com/gAmUssA/talk-dirty-to-me/releases/tag/v0.1.0-preview.8) is for development Macs. Its Apple Development signature has no notarization ticket. macOS may block launch. Choose the stable cask for regular use. The two casks conflict.
+
+```sh
+brew install --cask gamussa/talk-dirty-to-me/talk-dirty-to-me-preview
+```
+
+To upgrade an existing preview, quit the app and run `brew update && brew upgrade --cask talk-dirty-to-me-preview`.
+
+**Going back to an older preview.** Turn off History before downgrading if you want to erase saved phrases. Previews before 8 ignore the archive and cannot expire it. Previews 5–8 share settings. Previews 1–4 cannot read your settings if you save spellings or profiles or enable Copy Last. If an older app offers to reset your settings, quit it and reopen Preview 8 to keep your data. See [how to return to the earlier format](https://github.com/gAmUssA/talk-dirty-to-me#get-a-phrase-back).
 
 ## Release integrity
 
-The [release workflow](https://github.com/gAmUssA/talk-dirty-to-me/blob/main/docs/RELEASING.md) proposes each cask update after verifying the public disk image. The cask and the matching GitHub release use the same SHA-256. Report problems in the [app repository](https://github.com/gAmUssA/talk-dirty-to-me/issues).
+The [stable cask](Casks/talk-dirty-to-me.rb) and the matching GitHub release use the same SHA-256. Read [how the releases are verified](https://github.com/gAmUssA/talk-dirty-to-me/blob/main/docs/RELEASING.md). Report problems in the [app repository](https://github.com/gAmUssA/talk-dirty-to-me/issues).
